@@ -23,6 +23,17 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
+      - name: set up the wasm toolchain
+        env:
+          EMSDK_VERSION: 7.0.5
+        run: |
+          # the wasm script calls powershell, which linux runners only have as pwsh
+          sudo ln -s "$(command -v pwsh)" /usr/local/bin/powershell
+          git clone --depth 1 --branch "$EMSDK_VERSION" https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install "$EMSDK_VERSION"
+          "$RUNNER_TEMP/emsdk/emsdk" activate "$EMSDK_VERSION"
+          echo "$RUNNER_TEMP/emsdk/upstream/emscripten" >> "$GITHUB_PATH"
+
       - name: identify the publisher
         run: |
           git config user.name "github-actions[bot]"
