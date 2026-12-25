@@ -1,0 +1,136 @@
+{
+  "id": "01a28d37-de3e-7317-9f0c-69a3f21bf1c2",
+  "name": "Pocket Tank",
+  "version": "0.1.0",
+  "description": "A tiny fish tank where the fish think for themselves. Feed them, keep the glass clean and raise a family while a real AI on the device decides what each fish does. No internet needed.",
+  "icon": "icon.png",
+  "settings": "settings.html",
+  "config": [
+    {
+      "type": "enum",
+      "data": {
+        "key": "preset_1",
+        "label": "Preset 1",
+        "choices": [
+          "feed",
+          "light",
+          "keeper",
+          "shop",
+          "tanks",
+          "visitors",
+          "settings",
+          "none"
+        ],
+        "choiceLabels": {
+          "feed": "feed",
+          "light": "tank light",
+          "keeper": "keeper page",
+          "shop": "shop",
+          "tanks": "my tanks",
+          "visitors": "visitors",
+          "settings": "tank settings",
+          "none": "nothing"
+        },
+        "default": "feed"
+      }
+    },
+    {
+      "type": "enum",
+      "data": {
+        "key": "preset_2",
+        "label": "Preset 2",
+        "choices": [
+          "feed",
+          "light",
+          "keeper",
+          "shop",
+          "tanks",
+          "visitors",
+          "settings",
+          "none"
+        ],
+        "choiceLabels": {
+          "feed": "feed",
+          "light": "tank light",
+          "keeper": "keeper page",
+          "shop": "shop",
+          "tanks": "my tanks",
+          "visitors": "visitors",
+          "settings": "tank settings",
+          "none": "nothing"
+        },
+        "default": "light"
+      }
+    },
+    {
+      "type": "enum",
+      "data": {
+        "key": "preset_3",
+        "label": "Preset 3",
+        "choices": [
+          "feed",
+          "light",
+          "keeper",
+          "shop",
+          "tanks",
+          "visitors",
+          "settings",
+          "none"
+        ],
+        "choiceLabels": {
+          "feed": "feed",
+          "light": "tank light",
+          "keeper": "keeper page",
+          "shop": "shop",
+          "tanks": "my tanks",
+          "visitors": "visitors",
+          "settings": "tank settings",
+          "none": "nothing"
+        },
+        "default": "keeper"
+      }
+    },
+    {
+      "type": "enum",
+      "data": {
+        "key": "preset_4",
+        "label": "Preset 4",
+        "choices": [
+          "feed",
+          "light",
+          "keeper",
+          "shop",
+          "tanks",
+          "visitors",
+          "settings",
+          "none"
+        ],
+        "choiceLabels": {
+          "feed": "feed",
+          "light": "tank light",
+          "keeper": "keeper page",
+          "shop": "shop",
+          "tanks": "my tanks",
+          "visitors": "visitors",
+          "settings": "tank settings",
+          "none": "nothing"
+        },
+        "default": "shop"
+      }
+    },
+    {
+      "type": "boolean",
+      "data": {
+        "key": "dial_reversed",
+        "label": "Reverse dial",
+        "description": "Swap which way the dial moves through fish, buttons and letters.",
+        "default": false
+      }
+    }
+  ],
+  "permissions": [],
+  "art": {
+    "heroPx": 248,
+    "thumbPx": 96
+  }
+}

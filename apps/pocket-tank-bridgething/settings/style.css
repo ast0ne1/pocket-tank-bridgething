@@ -1,0 +1,40 @@
+html {
+  color-scheme: var(--bt-scheme);
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bt-color-bg);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--bt-color-muted);
+  font-family: var(--bt-font-body);
+  font-size: var(--bt-text-hint);
+  line-height: 1.45;
+}
+
+.hint[data-tone='err'] {
+  color: var(--bt-color-err);
+}
+
+.done {
+  align-self: stretch;
+  padding: 12px 16px;
+  border: 1px solid var(--bt-color-accent);
+  border-radius: 0;
+  background: var(--bt-color-accent-soft);
+  color: var(--bt-color-fg);
+  font-family: var(--bt-font-mono);
+  font-size: var(--bt-text-body);
+  cursor: pointer;
+}

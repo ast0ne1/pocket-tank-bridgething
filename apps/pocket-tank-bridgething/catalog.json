@@ -1,0 +1,9 @@
+{
+  "author": "ast0ne1",
+  "homepage": "https://github.com/ast0ne1/pocket-tank-bridgething",
+  "source": "https://github.com/mediacutlet/pocket-tank",
+  "icon": null,
+  "screenshots": [],
+  "categories": ["ambient", "games"],
+  "min_libbridgething_version": "0.17.0"
+}

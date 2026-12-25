@@ -1,0 +1,15 @@
+node_modules
+dist
+site
+.dev-extension
+.DS_Store
+*.log
+.env*
+apps/pocket-tank-bridgething/public/tank.js
+apps/pocket-tank-bridgething/public/advisor.js
+apps/pocket-tank-bridgething/public/advisor.wasm
+apps/pocket-tank-bridgething/public/tank.wasm
+apps/pocket-tank-bridgething/public/model_q4.bin
+apps/pocket-tank-bridgething/public/tokenizer.bin
+apps/pocket-tank-bridgething/wasm/build
+apps/pocket-tank-bridgething/public/*-OFL.txt
