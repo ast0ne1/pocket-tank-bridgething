@@ -1,7 +1,8 @@
 name: publish
 
-# manual only: this repo is private, so a push must not publish
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -38,6 +39,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # a published version can never be replaced, so nothing ships unless the full check passes
+      - name: check before publishing
+        run: bun run check
 
       - name: build every unpublished version and push the catalog
         run: bun run publish
