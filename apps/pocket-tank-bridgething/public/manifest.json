@@ -1,8 +1,8 @@
 {
   "id": "01a28d37-de3e-7317-9f0c-69a3f21bf1c2",
   "name": "Pocket Tank",
-  "version": "0.1.1",
-  "description": "A tiny fish tank where every fish thinks for itself, using a real AI running on your Car Thing. Feed them, clean the glass, raise a family. Unofficial port of Pocket Tank by StratoBuilds.",
+  "version": "0.2.0",
+  "description": "A tiny fish tank where every fish thinks for itself, using a real AI running on your Car Thing. Feed them, clean the glass, raise a family. Now with an optional bubble clock and weather. Unofficial port of Pocket Tank by StratoBuilds.",
   "icon": "icon.png",
   "settings": "settings.html",
   "config": [
@@ -189,8 +189,8 @@
           "12"
         ],
         "choiceLabels": {
-          "24": "24-hour",
-          "12": "12-hour"
+          "12": "12-hour",
+          "24": "24-hour"
         },
         "default": "24"
       }

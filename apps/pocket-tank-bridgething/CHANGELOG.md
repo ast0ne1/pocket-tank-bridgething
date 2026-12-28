@@ -1,5 +1,9 @@
 # Pocket Tank
 
+## 0.2.0
+
+New: a bubble clock. Leave the tank alone and the time rises up in bubbles, with your fish still swimming behind it. Turn it on in Pocket Tank's settings, or put it on a preset button. Choose how long it waits, 12 or 24-hour time, and add your local weather in Celsius or Fahrenheit. Clock idea from g7customs22's Pocket Tank fork. Weather by Open-Meteo.com.
+
 ## 0.1.1
 
 New store tagline and screenshots. The tank itself is unchanged.

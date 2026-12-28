@@ -88,6 +88,8 @@ Touch is the keeper: tap the surface to feed, hold a still finger for trusting f
 
 The settings page in the bridgething app changes what each preset does and which way the dial turns.
 
+The same page turns on the bubble clock, which shows the time in bubbles over the tank when nobody has touched it for a while. It can also go on a preset. Choose a town there and the clock adds the weather from [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0). That is the only thing in the app that uses a connection, and it is off until you choose a place. The idea comes from [g7customs22's fork](https://github.com/g7customs22/pocket-tank).
+
 ### What changed from the original
 
 The parts of upstream this port needs (commit `0436a5f`) are in `apps/pocket-tank-bridgething/vendor/pocket-tank/`. `SOURCE.txt` there lists what was kept and dropped. These upstream files were changed for the Car Thing:

@@ -4,6 +4,6 @@
   "source": "https://github.com/ast0ne1/pocket-tank-bridgething",
   "icon": null,
   "screenshots": [],
-  "categories": ["ambient", "games"],
+  "categories": ["ambient", "clocks-weather"],
   "min_libbridgething_version": "0.17.0"
 }
