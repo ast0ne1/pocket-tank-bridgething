@@ -3,7 +3,14 @@
   "homepage": "https://github.com/ast0ne1/pocket-tank-bridgething",
   "source": "https://github.com/ast0ne1/pocket-tank-bridgething",
   "icon": null,
-  "screenshots": [],
+  "screenshots": [
+    "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/1-tank.png",
+    "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/2-clock.png",
+    "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/3-fish.png",
+    "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/4-family.png",
+    "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/5-keeper.png",
+    "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/6-shop.png"
+  ],
   "categories": ["ambient", "games"],
   "min_libbridgething_version": "0.17.0"
 }
