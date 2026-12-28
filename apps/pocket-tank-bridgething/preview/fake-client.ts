@@ -4,6 +4,8 @@ const store = new Map<string, string>();
 const config: Record<string, string> = {
   clock_on: 'true',
   clock_delay: params.get('delay') ?? '0.1',
+  clock_custom: params.get('custom') ?? '15',
+  weather_unit: params.get('unit') ?? 'C',
   weather_place: params.get('place') ?? 'London',
 };
 const never = () => () => undefined;

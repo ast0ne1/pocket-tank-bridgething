@@ -6,6 +6,7 @@ import './style.css';
 function Settings() {
   const form = useRef<ConfigFormHandle>(null);
   const [status, setStatus] = useState('');
+  const [custom, setCustom] = useState(false);
 
   async function close() {
     try {
@@ -16,8 +17,14 @@ function Settings() {
   }
 
   return (
-    <main>
-      <ConfigForm ref={form} onChange={() => setStatus('')} />
+    <main data-custom={custom}>
+      <ConfigForm
+        ref={form}
+        onChange={values => {
+          setStatus('');
+          setCustom(values.clock_delay === 'custom');
+        }}
+      />
       <p className="hint">
         Feed and tank light work while the tank is showing. A page button opens its page and closes it on a second
         press. The dial always chooses, its click opens, and Back closes.

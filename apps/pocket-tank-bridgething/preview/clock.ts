@@ -26,7 +26,11 @@ const loop = (now: number) => {
   const celsius = Number(field('celsius').value);
   const place = field('place').value;
   const weather = { state: 'ok', celsius, condition: 'PARTLY CLOUDY', place } as const;
-  clock.draw(ctx, now, clockFace(text, field('weather').checked ? weather : { state: 'none' }));
+  clock.draw(
+    ctx,
+    now,
+    clockFace(text, field('weather').checked ? weather : { state: 'none' }, field('fahrenheit').checked ? 'F' : 'C'),
+  );
   requestAnimationFrame(loop);
 };
 requestAnimationFrame(loop);

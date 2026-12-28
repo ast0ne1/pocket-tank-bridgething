@@ -7,8 +7,10 @@ type TimeInfo = Parameters<Parameters<BridgethingClient['time']['onChanged']>[0]
 const DEFAULTS: Record<string, string> = {
   clock_on: 'false',
   clock_delay: '5',
+  clock_custom: '15',
   clock_hours: '24',
   weather_on: 'true',
+  weather_unit: 'C',
   weather_place: '',
 };
 
@@ -39,17 +41,22 @@ export function clockText(info: TimeInfo | null, unixMs: number, hours: string):
   return { time: `${String(h).padStart(2, '0')}:${mm}`, suffix: '' };
 }
 
-export function clockFace(clock: { time: string; suffix: string }, weather: Weather): ClockFace {
+export function clockFace(clock: { time: string; suffix: string }, weather: Weather, unit: string): ClockFace {
   if (weather.state === 'unknown-place') return { ...clock, weather: '', place: 'WEATHER PLACE NOT FOUND', credit: '' };
   if (weather.state === 'none') return { ...clock, weather: '', place: '', credit: '' };
   // rounding a hair below zero gives -0
-  const degrees = Math.round(weather.celsius) || 0;
+  const degrees = Math.round(unit === 'F' ? weather.celsius * 1.8 + 32 : weather.celsius) || 0;
   return {
     ...clock,
-    weather: `${degrees}°C ${weather.condition}`.trim(),
+    weather: `${degrees}°${unit} ${weather.condition}`.trim(),
     place: plain(weather.place).slice(0, 40),
     credit: 'WEATHER BY OPEN-METEO.COM',
   };
+}
+
+export function waitMs(values: Record<string, string>): number {
+  const minutes = Number(values.clock_delay === 'custom' ? values.clock_custom : values.clock_delay);
+  return (minutes > 0 ? minutes : Number(DEFAULTS.clock_delay)) * 60_000;
 }
 
 export class Ambient {
@@ -105,13 +112,13 @@ export class Ambient {
   }
 
   draw(ctx: CanvasRenderingContext2D, now: number, pageOpen: boolean) {
-    const due = now - this.lastInput >= Number(this.values.clock_delay) * 60_000;
+    const due = now - this.lastInput >= waitMs(this.values);
     const active = this.values.clock_on === 'true' && due && !pageOpen;
     if (active && !this.active) this.clock.show(now);
     this.active = active;
     if (!active) return;
     this.weather.poll(now);
-    this.clock.draw(ctx, now, clockFace(this.readTime(), this.weather.read(now)));
+    this.clock.draw(ctx, now, clockFace(this.readTime(), this.weather.read(now), this.values.weather_unit));
   }
 
   private applied() {
