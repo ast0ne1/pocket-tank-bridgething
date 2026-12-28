@@ -42,3 +42,48 @@ main {
 main[data-custom='false'] .bt-field:has(#bt-field-clock_custom) {
   display: none;
 }
+
+.place-chosen {
+  margin: 0;
+  color: var(--bt-color-fg);
+  font-size: var(--bt-text-row);
+}
+
+.place-chosen span,
+.place-list span {
+  color: var(--bt-color-muted);
+  font-size: var(--bt-text-hint);
+}
+
+main > .bt-field {
+  margin-top: -4px;
+  color: var(--bt-color-fg);
+  font-family: var(--bt-font-body);
+}
+
+.place-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bt-color-edge);
+}
+
+.place-list button {
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--bt-color-rule);
+  border-radius: 0;
+  background: none;
+  color: var(--bt-color-fg);
+  font: inherit;
+  font-size: var(--bt-text-row);
+  text-align: left;
+  cursor: pointer;
+}
+
+.place-list button:last-child {
+  border-bottom: 0;
+}
+
+.place-list button:hover {
+  background: var(--bt-color-accent-soft);
+}

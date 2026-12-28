@@ -2,12 +2,13 @@
 const params = new URLSearchParams(location.search);
 const store = new Map<string, string>();
 const config: Record<string, string> = {
-  clock_on: 'true',
+  clock_on: params.get('on') ?? 'true',
+  preset_1: params.get('preset') ?? 'feed',
   clock_delay: params.get('delay') ?? '0.1',
   clock_custom: params.get('custom') ?? '15',
   weather_unit: params.get('unit') ?? 'C',
-  weather_place: params.get('place') ?? 'London',
 };
+const place = { name: 'London', area: 'England', country: 'United Kingdom', latitude: 51.51, longitude: -0.13 };
 const never = () => () => undefined;
 const ok = (response: unknown) => Promise.resolve({ ok: true, response });
 const time = () => ({
@@ -28,6 +29,10 @@ export class BridgethingClient {
       listeners.add(f);
       return () => listeners.delete(f);
     },
+  };
+  doc = {
+    get: () => ok({ value: JSON.stringify(place) }),
+    onChanged: never,
   };
   store = {
     get: ({ key }: { key: string }) => ok({ value: store.get(key) ?? null }),

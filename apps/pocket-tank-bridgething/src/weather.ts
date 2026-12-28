@@ -1,11 +1,9 @@
 import type { BridgethingClient } from '@bridgething/client';
+import type { Place } from './place';
 
-type Place = { name: string; latitude: number; longitude: number };
-type Found = Place & { country?: string; country_code?: string; admin1?: string };
 type Current = { current?: { temperature_2m?: number; weather_code?: number } };
 
-export type Weather =
-  { state: 'none' } | { state: 'unknown-place' } | { state: 'ok'; celsius: number; condition: string; place: string };
+export type Weather = { state: 'none' } | { state: 'ok'; celsius: number; condition: string; place: string };
 
 export type GetJson = (url: string) => Promise<unknown>;
 
@@ -26,18 +24,6 @@ export function condition(code: number): string {
   return '';
 }
 
-/** The search takes a bare name only, so anything after a comma picks between places that share it. */
-export function choosePlace(found: Found[], hint: string): Place | null {
-  const want = hint.trim().toLowerCase();
-  if (!want) return found[0] ?? null;
-  const fields = (p: Found) => [p.country_code, p.country, p.admin1].map(v => v?.toLowerCase() ?? '');
-  return (
-    found.find(p => fields(p).includes(want)) ??
-    (want.length > 2 ? found.find(p => fields(p).some(v => v.startsWith(want))) : undefined) ??
-    null
-  );
-}
-
 export function phoneJson(client: BridgethingClient): GetJson {
   return async url => {
     const request = { url, method: 'GET' as const, headers: [], timeoutMs: 15_000, redirect: 'follow' as const };
@@ -50,7 +36,6 @@ export function phoneJson(client: BridgethingClient): GetJson {
 }
 
 export class WeatherWatch {
-  private query = '';
   private place: Place | null = null;
   private value: Weather = { state: 'none' };
   private fetchedAt = -Infinity;
@@ -59,53 +44,39 @@ export class WeatherWatch {
 
   constructor(private getJson: GetJson) {}
 
-  /** An empty query turns the weather off. */
-  setPlace(query: string) {
-    const next = query.trim();
-    if (next === this.query) return;
-    this.query = next;
-    this.place = null;
+  /** No place turns the weather off. */
+  setPlace(next: Place | null) {
+    if (next?.latitude === this.place?.latitude && next?.longitude === this.place?.longitude) return;
+    this.place = next;
     this.value = { state: 'none' };
     this.fetchedAt = this.triedAt = -Infinity;
   }
 
   read(now: number): Weather {
-    if (this.value.state === 'ok' && now - this.fetchedAt > KEEP_MS) return { state: 'none' };
+    if (now - this.fetchedAt > KEEP_MS) return { state: 'none' };
     return this.value;
   }
 
   /** Cheap to call every frame: it only asks when the last answer is old. */
   poll(now: number) {
-    if (!this.query || this.busy || now - this.fetchedAt < FRESH_MS || now - this.triedAt < RETRY_MS) return;
+    if (!this.place || this.busy || now - this.fetchedAt < FRESH_MS || now - this.triedAt < RETRY_MS) return;
     this.triedAt = now;
     this.busy = true;
-    this.refresh(this.query, now)
+    this.refresh(this.place, now)
       .catch(() => undefined)
       .finally(() => (this.busy = false));
   }
 
-  private async refresh(query: string, now: number) {
-    const [name, ...rest] = query.split(',');
-    if (!this.place) {
-      const url = `https://geocoding-api.open-meteo.com/v1/search?count=20&language=en&format=json&name=${encodeURIComponent(name.trim())}`;
-      const found = ((await this.getJson(url)) as { results?: Found[] }).results ?? [];
-      if (query !== this.query) return;
-      this.place = choosePlace(found, rest.join(','));
-      if (!this.place) {
-        this.value = { state: 'unknown-place' };
-        this.fetchedAt = now;
-        return;
-      }
-    }
-    const { latitude, longitude, name: place } = this.place;
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude.toFixed(2)}&longitude=${longitude.toFixed(2)}&current=temperature_2m,weather_code&temperature_unit=celsius`;
+  private async refresh(place: Place, now: number) {
+    const at = `latitude=${place.latitude.toFixed(2)}&longitude=${place.longitude.toFixed(2)}`;
+    const url = `https://api.open-meteo.com/v1/forecast?${at}&current=temperature_2m,weather_code&temperature_unit=celsius`;
     const { current } = (await this.getJson(url)) as Current;
-    if (query !== this.query || typeof current?.temperature_2m !== 'number') return;
+    if (place !== this.place || typeof current?.temperature_2m !== 'number') return;
     this.value = {
       state: 'ok',
       celsius: current.temperature_2m,
       condition: condition(current.weather_code ?? -1),
-      place,
+      place: [place.name, place.country].filter(Boolean).join(', '),
     };
     this.fetchedAt = now;
   }

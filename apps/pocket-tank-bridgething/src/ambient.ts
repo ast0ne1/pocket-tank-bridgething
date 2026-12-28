@@ -1,5 +1,6 @@
 import type { BridgethingClient } from '@bridgething/client';
 import { BubbleClock, plain, type ClockFace } from './clock';
+import { parsePlace, type Place } from './place';
 import { phoneJson, WeatherWatch, type Weather } from './weather';
 
 type TimeInfo = Parameters<Parameters<BridgethingClient['time']['onChanged']>[0]>[0]['time'];
@@ -11,7 +12,6 @@ const DEFAULTS: Record<string, string> = {
   clock_hours: '24',
   weather_on: 'true',
   weather_unit: 'C',
-  weather_place: '',
 };
 
 // a dial turn or a double tap arrives as several events: the whole gesture belongs to the wake
@@ -42,7 +42,6 @@ export function clockText(info: TimeInfo | null, unixMs: number, hours: string):
 }
 
 export function clockFace(clock: { time: string; suffix: string }, weather: Weather, unit: string): ClockFace {
-  if (weather.state === 'unknown-place') return { ...clock, weather: '', place: 'WEATHER PLACE NOT FOUND', credit: '' };
   if (weather.state === 'none') return { ...clock, weather: '', place: '', credit: '' };
   // rounding a hair below zero gives -0
   const degrees = Math.round(unit === 'F' ? weather.celsius * 1.8 + 32 : weather.celsius) || 0;
@@ -63,6 +62,7 @@ export class Ambient {
   private values = { ...DEFAULTS };
   private clock = new BubbleClock();
   private weather: WeatherWatch;
+  private place: Place | null = null;
   private info: TimeInfo | null = null;
   private infoAt = 0;
   private minute = -1;
@@ -70,6 +70,7 @@ export class Ambient {
   private lastInput = performance.now();
   private wokeAt = -Infinity;
   private active = false;
+  private called = false;
 
   constructor(client: BridgethingClient) {
     this.weather = new WeatherWatch(phoneJson(client));
@@ -83,7 +84,16 @@ export class Ambient {
 
   set(key: string, value: string | null) {
     if (!(key in DEFAULTS)) return;
+    const waited = waitMs(this.values);
+    const wasOn = this.values.clock_on;
     this.values[key] = value ?? DEFAULTS[key];
+    // the tank may have been idle for longer than a new wait, and the clock would jump out at once
+    if (waitMs(this.values) !== waited || this.values.clock_on !== wasOn) this.reset();
+    this.applied();
+  }
+
+  setPlace(json: string | null) {
+    this.place = parsePlace(json);
     this.applied();
   }
 
@@ -99,21 +109,27 @@ export class Ambient {
     const now = performance.now();
     this.lastInput = now;
     if (this.active) {
-      this.active = false;
+      this.active = this.called = false;
       this.wokeAt = now;
       return true;
     }
     return now - this.wokeAt < WAKE_GUARD_MS;
   }
 
+  /** Shows the clock now, whether or not it comes up by itself. */
+  call() {
+    this.called = true;
+  }
+
   reset() {
-    this.active = false;
+    this.active = this.called = false;
     this.lastInput = performance.now();
   }
 
   draw(ctx: CanvasRenderingContext2D, now: number, pageOpen: boolean) {
     const due = now - this.lastInput >= waitMs(this.values);
-    const active = this.values.clock_on === 'true' && due && !pageOpen;
+    if (pageOpen) this.called = false;
+    const active = !pageOpen && (this.called || (this.values.clock_on === 'true' && due));
     if (active && !this.active) this.clock.show(now);
     this.active = active;
     if (!active) return;
@@ -122,7 +138,7 @@ export class Ambient {
   }
 
   private applied() {
-    this.weather.setPlace(this.values.weather_on === 'true' ? this.values.weather_place : '');
+    this.weather.setPlace(this.values.weather_on === 'true' ? this.place : null);
     this.minute = -1;
   }
 

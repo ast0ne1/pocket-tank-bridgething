@@ -1,8 +1,9 @@
 import { BridgethingClient } from '@bridgething/client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Ambient } from './ambient';
-import { Buttons, CLICK } from './buttons';
+import { Buttons, CLICK, CLOCK } from './buttons';
 import { daemonUrl } from './daemon';
+import { PLACE_DOC } from './place';
 import { blitTank, bootTank, persistTank, type TankModule } from './tank';
 
 function canvasPoint(canvas: HTMLCanvasElement, ev: PointerEvent): { x: number; y: number } {
@@ -67,6 +68,13 @@ export default function App() {
       buttons.set(key, value);
       ambient.set(key, value);
     });
+    const loadPlace = async () => {
+      const res = await client.doc.get({ key: PLACE_DOC });
+      if (res.ok) ambient.setPlace(res.response.value);
+    };
+    const offPlace = client.doc.onChanged(({ key, value }) => {
+      if (key === PLACE_DOC) ambient.setPlace(value);
+    });
     let manual = false;
     let screenPct = 0;
     const showBrightness = (b: BrightnessState) => {
@@ -97,6 +105,7 @@ export default function App() {
     const load = () => {
       loadTime().catch(() => undefined);
       loadButtons().catch(() => undefined);
+      loadPlace().catch(() => undefined);
       loadBrightness().catch(() => undefined);
     };
     const offOpen = client.on(ev => {
@@ -154,12 +163,16 @@ export default function App() {
     canvas.addEventListener('pointercancel', up);
 
     const onKey = (ev: KeyboardEvent) => {
-      const waking = ev.type === 'keydown' && ambient.input();
+      const waking = ev.type === 'keydown' && !ev.repeat && ambient.input();
       const action = buttons.action(ev.key);
       if (!action) return;
       ev.preventDefault();
       if (waking) return;
       if (ev.repeat) return;
+      if (action === CLOCK) {
+        if (ev.type === 'keydown') ambient.call();
+        return;
+      }
       if (ev.type === 'keydown') tankRef.current?._pt_key(action, 1);
       else if (action === CLICK) tankRef.current?._pt_key(action, 0);
     };
@@ -240,6 +253,7 @@ export default function App() {
       window.removeEventListener('wheel', onWheel);
       offTime();
       offConfig();
+      offPlace();
       offOpen();
       offBrightness();
       const tank = tankRef.current;

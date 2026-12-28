@@ -1,5 +1,6 @@
 export const CLICK = 5;
 export const BACK = 6;
+export const CLOCK = 100;
 
 const ACTIONS: Record<string, number> = {
   none: 0,
@@ -10,6 +11,7 @@ const ACTIONS: Record<string, number> = {
   settings: 7,
   visitors: 8,
   tanks: 9,
+  clock: CLOCK,
 };
 
 const DEFAULTS: Record<string, string> = {
