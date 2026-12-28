@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bubble clock preview</title>
+    <style>
+      body { margin: 0; background: #10161a; color: #cfe; font: 14px system-ui; }
+      canvas { display: block; width: 800px; height: 480px; }
+      form { padding: 10px; display: flex; gap: 14px; flex-wrap: wrap; width: 780px; }
+    </style>
+  </head>
+  <body>
+    <canvas id="tank" width="800" height="480"></canvas>
+    <form id="controls">
+      <label>Time <input id="time" type="time" value="20:26" /></label>
+      <label><input id="twelve" type="checkbox" /> 12-hour</label>
+      <label><input id="weather" type="checkbox" checked /> weather</label>
+      <label>Celsius <input id="celsius" type="number" value="23" style="width: 4em" /></label>
+      <label>Place <input id="place" value="London" /></label>
+      <button id="next" type="button">Next minute</button>
+      <button id="replay" type="button">Replay entrance</button>
+    </form>
+    <script type="module" src="./clock.ts"></script>
+  </body>
+</html>

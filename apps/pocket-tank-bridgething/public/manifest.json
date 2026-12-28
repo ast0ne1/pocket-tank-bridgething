@@ -126,6 +126,74 @@
         "description": "Swap which way the dial moves through fish, buttons and letters.",
         "default": false
       }
+    },
+    {
+      "type": "boolean",
+      "data": {
+        "key": "clock_on",
+        "label": "Bubble clock",
+        "description": "Show the time in bubbles over the tank when nobody has touched it for a while. Any touch, button or dial turn brings the tank back.",
+        "default": false
+      }
+    },
+    {
+      "type": "enum",
+      "data": {
+        "key": "clock_delay",
+        "label": "Show clock after",
+        "choices": [
+          "1",
+          "2",
+          "5",
+          "10",
+          "30"
+        ],
+        "choiceLabels": {
+          "1": "1 minute",
+          "2": "2 minutes",
+          "5": "5 minutes",
+          "10": "10 minutes",
+          "30": "30 minutes"
+        },
+        "default": "5"
+      }
+    },
+    {
+      "type": "enum",
+      "data": {
+        "key": "clock_hours",
+        "label": "Clock format",
+        "choices": [
+          "24",
+          "12"
+        ],
+        "choiceLabels": {
+          "24": "24-hour",
+          "12": "12-hour"
+        },
+        "default": "24"
+      }
+    },
+    {
+      "type": "boolean",
+      "data": {
+        "key": "weather_on",
+        "label": "Weather on the clock",
+        "description": "Adds the temperature in Celsius. Needs a weather place and a connection.",
+        "default": true
+      }
+    },
+    {
+      "type": "string",
+      "data": {
+        "key": "weather_place",
+        "label": "Weather place",
+        "description": "A town or city. Add a state or country to pick between two with the same name, like Newcastle, Australia.",
+        "pattern": null,
+        "minLength": null,
+        "maxLength": null,
+        "default": ""
+      }
     }
   ],
   "permissions": [],

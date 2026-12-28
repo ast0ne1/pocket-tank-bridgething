@@ -26,6 +26,10 @@ function Settings() {
         By touch: tap the surface to feed, hold a still finger and the fish that trust you swim over, tap twice for the
         light. The sponge wipes algae and the scissors trim grass.
       </p>
+      <p className="hint">
+        The clock waits while a page is open. The weather place is sent to Open-Meteo.com, which supplies the weather
+        (CC BY 4.0). Leave it empty for the time alone.
+      </p>
       {status && (
         <p className="hint" data-tone="err">
           {status}

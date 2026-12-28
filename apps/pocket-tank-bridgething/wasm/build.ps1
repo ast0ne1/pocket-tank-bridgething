@@ -67,7 +67,7 @@ foreach ($f in $sim) { [void]$emccArgs.Add((Join-Path $Vendor "sim\$f")) }
   "-s", "ALLOW_MEMORY_GROWTH=1",
   "-s", "INITIAL_MEMORY=67108864",
   "-s", "FORCE_FILESYSTEM=1",
-  "-s", "EXPORTED_FUNCTIONS=[_pt_init,_pt_tick,_pt_touch,_pt_key,_pt_dial,_pt_take_brightness,_pt_set_brightness,_pt_sleep,_pt_save,_pt_set_unix,_pt_rgba,_pt_width,_pt_height,_pt_llm_ok,_pt_fish,_pt_asleep,_pt_advisor_ready,_pt_advisor_done,_malloc,_free]",
+  "-s", "EXPORTED_FUNCTIONS=[_pt_init,_pt_tick,_pt_touch,_pt_key,_pt_dial,_pt_page_open,_pt_take_brightness,_pt_set_brightness,_pt_sleep,_pt_save,_pt_set_unix,_pt_rgba,_pt_width,_pt_height,_pt_llm_ok,_pt_fish,_pt_asleep,_pt_advisor_ready,_pt_advisor_done,_malloc,_free]",
   "-s", "EXPORTED_RUNTIME_METHODS=[FS,HEAPU8,IDBFS]",
   "-lidbfs.js",
   "-o", (Join-Path $OutDir "tank.js")

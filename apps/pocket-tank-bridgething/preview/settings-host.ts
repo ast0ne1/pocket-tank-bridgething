@@ -1,0 +1,30 @@
+// answers the settings page the way the companion app does, from this checkout's manifest and with nothing saved
+import manifest from '../public/manifest.json';
+
+const values = new Map<string, string>();
+const answers: Record<string, (p: { key: string; value: string }) => unknown> = {
+  context: () => ({ webappId: manifest.id, name: manifest.name, version: manifest.version, deviceId: 'preview' }),
+  'config.fields': () => manifest.config,
+  'config.list': () => [...values].map(([key, value]) => ({ key, value })),
+  'config.delete': ({ key }) => (
+    values.delete(key),
+    { key, value: String(manifest.config.find(f => f.data.key === key)?.data.default) }
+  ),
+  'config.set': ({ key, value }) => (values.set(key, value), { key, value }),
+};
+Object.assign(window, {
+  ReactNativeWebView: {
+    postMessage(json: string) {
+      const { id, verb, payload, epoch } = JSON.parse(json);
+      const reply = answers[verb]
+        ? { id, ok: true, value: answers[verb](payload), epoch }
+        : { id, ok: false, error: `the preview does not answer ${verb}` };
+      setTimeout(() =>
+        (window as unknown as { __bridgethingSettingsDeliver: (json: string) => void }).__bridgethingSettingsDeliver(
+          JSON.stringify(reply),
+        ),
+      );
+    },
+  },
+});
+await import('../settings/main');

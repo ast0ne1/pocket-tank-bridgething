@@ -20,6 +20,7 @@ export type TankModule = {
   _pt_touch: (down: number, x: number, y: number) => void;
   _pt_key: (key: number, down: number) => void;
   _pt_dial: (dir: number) => void;
+  _pt_page_open: () => number;
   _pt_take_brightness: () => number;
   _pt_set_brightness: (pct: number, auto: number) => void;
   _pt_sleep: (on: number) => void;

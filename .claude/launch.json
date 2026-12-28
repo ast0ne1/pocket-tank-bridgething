@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tank-preview",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "--cwd", "apps/pocket-tank-bridgething", "vite", "-c", "preview/vite.config.ts"],
+      "port": 5189
+    }
+  ]
+}

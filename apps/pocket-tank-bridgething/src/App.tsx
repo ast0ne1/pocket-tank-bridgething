@@ -1,5 +1,6 @@
 import { BridgethingClient } from '@bridgething/client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Ambient } from './ambient';
 import { Buttons, CLICK } from './buttons';
 import { daemonUrl } from './daemon';
 import { blitTank, bootTank, persistTank, type TankModule } from './tank';
@@ -45,16 +46,27 @@ export default function App() {
       const res = await client.time.get({ timeoutMs: 3000 });
       return res.ok ? res.response.time.wallClockUnixS : null;
     };
+    const ambient = new Ambient(client);
+    const loadTime = async () => {
+      const res = await client.time.get({ timeoutMs: 3000 });
+      if (res.ok) ambient.setTime(res.response.time);
+    };
     const offTime = client.time.onChanged(({ time }) => {
+      ambient.setTime(time);
       if (time.wallClockUnixS) tankRef.current?._pt_set_unix(time.wallClockUnixS);
     });
 
     const buttons = new Buttons();
     const loadButtons = async () => {
       const res = await client.config.list();
-      if (res.ok) buttons.load(res.response.entries);
+      if (!res.ok) return;
+      buttons.load(res.response.entries);
+      ambient.load(res.response.entries);
     };
-    const offConfig = client.config.onChanged(({ key, value }) => buttons.set(key, value));
+    const offConfig = client.config.onChanged(({ key, value }) => {
+      buttons.set(key, value);
+      ambient.set(key, value);
+    });
     let manual = false;
     let screenPct = 0;
     const showBrightness = (b: BrightnessState) => {
@@ -83,6 +95,7 @@ export default function App() {
     };
     const offBrightness = client.hardware.onBrightnessChanged(showBrightness);
     const load = () => {
+      loadTime().catch(() => undefined);
       loadButtons().catch(() => undefined);
       loadBrightness().catch(() => undefined);
     };
@@ -115,6 +128,7 @@ export default function App() {
     };
 
     const down = (ev: PointerEvent) => {
+      if (ambient.input()) return;
       try {
         canvas.setPointerCapture(ev.pointerId);
       } catch {
@@ -124,6 +138,7 @@ export default function App() {
     };
     const move = (ev: PointerEvent) => {
       if (!fingerDown) return;
+      ambient.input();
       const tank = tankRef.current;
       if (!tank || sleeping) return;
       const p = canvasPoint(canvas, ev);
@@ -139,15 +154,18 @@ export default function App() {
     canvas.addEventListener('pointercancel', up);
 
     const onKey = (ev: KeyboardEvent) => {
+      const waking = ev.type === 'keydown' && ambient.input();
       const action = buttons.action(ev.key);
       if (!action) return;
       ev.preventDefault();
+      if (waking) return;
       if (ev.repeat) return;
       if (ev.type === 'keydown') tankRef.current?._pt_key(action, 1);
       else if (action === CLICK) tankRef.current?._pt_key(action, 0);
     };
     const onWheel = (ev: WheelEvent) => {
       ev.preventDefault();
+      if (ambient.input()) return;
       if (ev.deltaX) tankRef.current?._pt_dial(buttons.dial(ev.deltaX));
     };
     window.addEventListener('keydown', onKey);
@@ -158,6 +176,7 @@ export default function App() {
       const tank = tankRef.current;
       if (!tank || sleeping === on) return;
       sleeping = on;
+      ambient.reset();
       tank._pt_sleep(on ? 1 : 0);
       if (!on) return;
       persistTank(tank, true).catch(() => undefined);
@@ -193,6 +212,7 @@ export default function App() {
               pressSeen = false;
             }
             blitTank(tank, ctx);
+            ambient.draw(ctx, now, tank._pt_page_open() === 1);
           }
           if (!sleeping && now >= saveAt) {
             persistTank(tank).catch(() => undefined);

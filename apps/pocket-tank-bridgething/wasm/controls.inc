@@ -157,6 +157,7 @@ static int page_open(void) {
         || touch_port_updates() || touch_port_milestones() || touch_port_shop() || touch_port_collection() || touch_port_battery() || adv_up()
         || render_give_modal_step(&tank) != RENDER_GM_OFF;
 }
+EMSCRIPTEN_KEEPALIVE int pt_page_open(void) { return page_open() ? 1 : 0; }
 static int locked(void) { return touch_port_touch_lock() && !touch_port_shelf() && !setup_active(); }
 
 static void step_creature(int dir) {
