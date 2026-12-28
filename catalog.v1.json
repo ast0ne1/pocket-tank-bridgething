@@ -1,7 +1,7 @@
 {
   "$schema": "https://apps.bridgething.com/schemas/catalog/v1.json",
   "schema": "catalog.v1",
-  "updated_at": "2026-12-28T12:39:52.641Z",
+  "updated_at": "2026-12-28T15:51:37.546Z",
   "repo": {
     "name": "Pocket Tank",
     "description": "Pocket Tank on Bridgething",
@@ -12,16 +12,16 @@
     {
       "id": "01a28d37-de3e-7317-9f0c-69a3f21bf1c2",
       "name": "Pocket Tank",
-      "description": "A tiny fish tank where every fish thinks for itself, using a real AI running on your Car Thing. Feed them, clean the glass, raise a family. Unofficial port of Pocket Tank by StratoBuilds.",
+      "description": "A tiny fish tank where every fish thinks for itself, using a real AI running on your Car Thing. Feed them, clean the glass, raise a family. Now with an optional bubble clock and weather. Unofficial port of Pocket Tank by StratoBuilds.",
       "author": "ast0ne1",
       "icon": "https://ast0ne1.github.io/pocket-tank-bridgething/icons/01a28d37-de3e-7317-9f0c-69a3f21bf1c2.png",
       "screenshots": [
         "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/1-tank.png",
+        "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/2-clock.png",
         "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/2-feeding.png",
         "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/3-fish.png",
         "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/4-family.png",
-        "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/5-keeper.png",
-        "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/6-shop.png"
+        "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/5-keeper.png"
       ],
       "categories": [
         "ambient",
@@ -30,6 +30,23 @@
       "homepage": "https://github.com/ast0ne1/pocket-tank-bridgething",
       "source": "https://github.com/ast0ne1/pocket-tank-bridgething",
       "versions": [
+        {
+          "version": "0.2.0",
+          "released_at": "2026-12-28T15:51:37.544Z",
+          "download": {
+            "url": "https://ast0ne1.github.io/pocket-tank-bridgething/r/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/0.2.0.zip",
+            "size": 8200501,
+            "sha256": "b82fb1a960302b8f609147d14a0b07d716ff9ff85bfbb318e82b84c379e2cebb"
+          },
+          "settings": {
+            "url": "https://ast0ne1.github.io/pocket-tank-bridgething/s/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/0.2.0.html",
+            "size": 42768,
+            "sha256": "fa78356de3c817e870c2ad7712658b8794138e24674bee5e957d00ed910ce915"
+          },
+          "permissions": [],
+          "min_libbridgething_version": "0.17.0",
+          "changelog": "New: a bubble clock. Leave the tank alone and the time rises up in bubbles, with your fish still swimming behind it. Turn it on in Pocket Tank's settings, or put it on a preset button. Choose how long it waits, 12 or 24-hour time, and add your local weather in Celsius or Fahrenheit. Clock idea from g7customs22's Pocket Tank fork. Weather by Open-Meteo.com."
+        },
         {
           "version": "0.1.1",
           "released_at": "2026-12-28T12:39:52.639Z",
