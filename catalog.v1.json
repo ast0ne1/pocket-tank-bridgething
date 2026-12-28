@@ -1,7 +1,7 @@
 {
   "$schema": "https://apps.bridgething.com/schemas/catalog/v1.json",
   "schema": "catalog.v1",
-  "updated_at": "2026-12-28T15:51:37.546Z",
+  "updated_at": "2026-12-28T15:54:13.042Z",
   "repo": {
     "name": "Pocket Tank",
     "description": "Pocket Tank on Bridgething",
@@ -18,10 +18,10 @@
       "screenshots": [
         "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/1-tank.png",
         "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/2-clock.png",
-        "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/2-feeding.png",
         "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/3-fish.png",
         "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/4-family.png",
-        "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/5-keeper.png"
+        "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/5-keeper.png",
+        "https://ast0ne1.github.io/pocket-tank-bridgething/screenshots/01a28d37-de3e-7317-9f0c-69a3f21bf1c2/6-shop.png"
       ],
       "categories": [
         "ambient",
